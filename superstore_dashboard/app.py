@@ -54,7 +54,7 @@ with st.expander("📊 Dataset and Instructions"):
     st.write(
         """
         **To use this dashboard:**
-        1. Place your CSV file at: `superstore_dashboard/data/sample_superstore.csv`
+        1. Place your Excel file at: `superstore_dashboard/data/Sample_Superstore_updated.xlsx`
         2. Use the sidebar filters available on all pages to refine your analysis
         3. Navigate between pages using the Streamlit page menu on the left
         
@@ -74,7 +74,7 @@ try:
     df = load_superstore_data()
     metrics = calc_kpis(df)
     display_metrics(df, metrics)
-    
+
     st.subheader("📈 Key Snapshot")
     summary = top_bottom_summary(df)
     col1, col2, col3, col4 = st.columns(4)
@@ -82,23 +82,27 @@ try:
     col2.info(f"📦 Best Category: **{summary['best_category_sales']}**")
     col3.info(f"📅 Highest Sales Month: **{summary['highest_sales_month']}**")
     col4.info(f"💰 Highest Profit Month: **{summary['highest_profit_month']}**")
-    
+
     st.divider()
-    
+
     # Quick charts
     st.subheader("Quick Insights")
     col1, col2 = st.columns(2)
     with col1:
-        st.plotly_chart(line_chart(df, "Order Date", "Sales", "Monthly Sales Trend"), use_container_width=True)
+        st.plotly_chart(line_chart(df, "Order Date", "Sales",
+                        "Monthly Sales Trend"), use_container_width=True)
     with col2:
-        st.plotly_chart(bar_chart(df, "Region", "Sales", "Sales by Region"), use_container_width=True)
-    
+        st.plotly_chart(bar_chart(df, "Region", "Sales",
+                        "Sales by Region"), use_container_width=True)
+
     col1, col2 = st.columns(2)
     with col1:
-        st.plotly_chart(bar_chart(df, "Category", "Sales", "Sales by Category"), use_container_width=True)
+        st.plotly_chart(bar_chart(df, "Category", "Sales",
+                        "Sales by Category"), use_container_width=True)
     with col2:
-        st.plotly_chart(scatter_chart(df, "Sales", "Profit", "Region", "Sales vs Profit"), use_container_width=True)
-        
+        st.plotly_chart(scatter_chart(df, "Sales", "Profit",
+                        "Region", "Sales vs Profit"), use_container_width=True)
+
 except FileNotFoundError:
-    st.error("❌ sample_superstore.csv not found in superstore_dashboard/data/")
+    st.error("❌ Sample_Superstore_updated.xlsx not found in superstore_dashboard/data/")
     st.info("Please add your dataset file and refresh the page.")

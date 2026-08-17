@@ -18,7 +18,7 @@ try:
     else:
         # Time Granularity Selection
         time_freq = st.radio("Select time granularity:", ["Daily", "Weekly", "Monthly", "Quarterly", "Yearly"], horizontal=True)
-        freq_map = {"Daily": "D", "Weekly": "W", "Monthly": "M", "Quarterly": "Q", "Yearly": "Y"}
+        freq_map = {"Daily": "D", "Weekly": "W", "Monthly": "ME", "Quarterly": "QE", "Yearly": "YE"}
         freq = freq_map[time_freq]
         
         # Sales Trend
@@ -40,7 +40,7 @@ try:
         st.subheader(f"Sales vs Profit Comparison ({time_freq})")
         comparison = df_filtered.groupby(pd.Grouper(key="Order Date", freq=freq))[["Sales", "Profit"]].sum().reset_index()
         st.plotly_chart(
-            multi_line_chart(comparison, "Order Date", ["Sales", "Profit"], f"Sales and Profit Comparison", freq="M"),
+            multi_line_chart(comparison, "Order Date", ["Sales", "Profit"], f"Sales and Profit Comparison", freq="ME"),
             use_container_width=True
         )
         

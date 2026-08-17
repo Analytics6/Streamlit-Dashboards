@@ -23,9 +23,9 @@ try:
         cols[3].metric("Min Order Sales", f"${df_filtered.groupby('Order ID')['Sales'].sum().min():,.0f}")
         cols[4].metric("Orders", f"{metrics['total_orders']:,}")
 
-        st.plotly_chart(line_chart(df_filtered, "Order Date", "Sales", "Sales by Month", freq="M"), use_container_width=True)
-        st.plotly_chart(line_chart(df_filtered, "Order Date", "Sales", "Sales by Quarter", freq="Q"), use_container_width=True)
-        st.plotly_chart(line_chart(df_filtered, "Order Date", "Sales", "Sales by Year", freq="Y"), use_container_width=True)
+        st.plotly_chart(line_chart(df_filtered, "Order Date", "Sales", "Sales by Month", freq="ME"), use_container_width=True)
+        st.plotly_chart(line_chart(df_filtered, "Order Date", "Sales", "Sales by Quarter", freq="QE"), use_container_width=True)
+        st.plotly_chart(line_chart(df_filtered, "Order Date", "Sales", "Sales by Year", freq="YE"), use_container_width=True)
         st.plotly_chart(bar_chart(df_filtered, "Region", "Sales", "Sales by Region"), use_container_width=True)
         st.plotly_chart(bar_chart(df_filtered, "Category", "Sales", "Sales by Category"), use_container_width=True)
         st.plotly_chart(histogram(df_filtered, "Sales", "Sales Distribution"), use_container_width=True)
