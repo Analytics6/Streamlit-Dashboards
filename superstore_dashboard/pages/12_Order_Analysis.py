@@ -33,7 +33,7 @@ try:
         col4.metric("Avg Profit/Order", f"${metrics['total_profit']/metrics['total_orders']:,.0f}")
         
         # Orders trend
-        st.plotly_chart(line_chart(df_filtered, "Order Date", "Sales", "Orders by Month", freq="M"), use_container_width=True)
+        st.plotly_chart(line_chart(df_filtered, "Order Date", "Sales", "Orders by Month", freq="ME"), use_container_width=True)
         
         # Orders by Region and Category
         col1, col2 = st.columns(2)

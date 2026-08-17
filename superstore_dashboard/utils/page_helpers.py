@@ -8,7 +8,8 @@ from .kpis import calc_kpis
 
 
 def load_superstore_data() -> pd.DataFrame:
-    csv_path = Path(__file__).resolve().parents[1] / "data" / "sample_superstore.csv"
+    csv_path = Path(__file__).resolve(
+    ).parents[1] / "data" / "Sample_Superstore_updated.xlsx"
     return load_data(csv_path)
 
 
@@ -31,4 +32,5 @@ def display_metrics(df: pd.DataFrame, metrics: dict):
 
 
 def empty_state():
-    st.warning("No data is available for the selected filters. Adjust the filters and try again.")
+    st.warning(
+        "No data is available for the selected filters. Adjust the filters and try again.")

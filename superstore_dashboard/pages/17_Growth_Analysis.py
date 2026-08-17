@@ -34,8 +34,8 @@ try:
         st.subheader("Month-over-Month Growth")
         growth_clean = growth_df.dropna()
         if not growth_clean.empty:
-            st.plotly_chart(line_chart(growth_clean, "YearMonth", "Sales_Growth_%", "Monthly Sales Growth %", freq="M"), use_container_width=True)
-            st.plotly_chart(line_chart(growth_clean, "YearMonth", "Profit_Growth_%", "Monthly Profit Growth %", freq="M"), use_container_width=True)
+            st.plotly_chart(line_chart(growth_clean, "YearMonth", "Sales_Growth_%", "Monthly Sales Growth %", freq="ME"), use_container_width=True)
+            st.plotly_chart(line_chart(growth_clean, "YearMonth", "Profit_Growth_%", "Monthly Profit Growth %", freq="ME"), use_container_width=True)
         
         # Quarterly Growth
         df_filtered["Quarter"] = df_filtered["Order Date"].dt.to_period("Q")

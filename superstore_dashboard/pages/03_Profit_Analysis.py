@@ -23,7 +23,7 @@ try:
         cols[3].metric("Max Profit", f"${df_filtered['Profit'].max():,.0f}")
         cols[4].metric("Total Loss", f"${df_filtered[df_filtered['Profit'] < 0]['Profit'].sum():,.0f}")
 
-        st.plotly_chart(line_chart(df_filtered, "Order Date", "Profit", "Monthly Profit Trend", freq="M"), use_container_width=True)
+        st.plotly_chart(line_chart(df_filtered, "Order Date", "Profit", "Monthly Profit Trend", freq="ME"), use_container_width=True)
         st.plotly_chart(bar_chart(df_filtered, "Region", "Profit", "Profit by Region"), use_container_width=True)
         st.plotly_chart(bar_chart(df_filtered, "Category", "Profit", "Profit by Category"), use_container_width=True)
         st.plotly_chart(bar_chart(df_filtered, "Sub-Category", "Profit", "Profit by Sub-Category", top_n=20), use_container_width=True)

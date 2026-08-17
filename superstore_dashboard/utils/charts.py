@@ -4,13 +4,13 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 
-def line_chart(df: pd.DataFrame, date_col: str, value_col: str, title: str, freq: str = "M"):
+def line_chart(df: pd.DataFrame, date_col: str, value_col: str, title: str, freq: str = "ME"):
     data = df.groupby(pd.Grouper(key=date_col, freq=freq))[value_col].sum().reset_index()
     fig = px.line(data, x=date_col, y=value_col, title=title, markers=True)
     return fig
 
 
-def multi_line_chart(df: pd.DataFrame, date_col: str, value_cols: list, title: str, freq: str = "M"):
+def multi_line_chart(df: pd.DataFrame, date_col: str, value_cols: list, title: str, freq: str = "ME"):
     """Plot multiple lines on same chart"""
     data = df.groupby(pd.Grouper(key=date_col, freq=freq))[value_cols].sum().reset_index()
     fig = px.line(data, x=date_col, y=value_cols, title=title, markers=True)

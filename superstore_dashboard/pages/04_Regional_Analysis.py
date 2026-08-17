@@ -31,7 +31,7 @@ try:
         st.plotly_chart(bar_chart(df_filtered, 'Region', 'Quantity', 'Quantity by Region'), use_container_width=True)
         st.plotly_chart(bar_chart(df_filtered, 'Region', 'Profit', 'Regional Profit Margin'), use_container_width=True)
 
-        st.experimental_data_editor(
+        st.data_editor(
             df_filtered.groupby('Region')[['Sales', 'Profit', 'Quantity']].sum().assign(Orders=df_filtered.groupby('Region')['Order ID'].nunique()).assign(Customers=df_filtered.groupby('Region')['Customer ID'].nunique()),
             disabled=True,
         )

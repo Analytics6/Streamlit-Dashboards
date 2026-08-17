@@ -2,7 +2,7 @@ import pandas as pd
 
 
 def load_data(csv_path: str) -> pd.DataFrame:
-    df = pd.read_csv(csv_path, parse_dates=["Order Date", "Ship Date"], dayfirst=False)
+    df = pd.read_excel(csv_path, parse_dates=["Order Date", "Ship Date"])
     # Standardize column names
     df.columns = [col.strip() for col in df.columns]
     if "Profit Margin" not in df.columns:
